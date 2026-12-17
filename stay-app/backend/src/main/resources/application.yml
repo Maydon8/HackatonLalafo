@@ -1,0 +1,23 @@
+spring:
+  mvc:
+    problemdetails:
+      enabled: true
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:stay}
+    username: ${DB_USER:stay}
+    password: ${DB_PASSWORD:stay}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+server:
+  port: ${PORT:8080}
+app:
+  owner-token: ${OWNER_API_TOKEN:}
+  ml-url: ${ML_URL:http://localhost:8000}
+  ml:
+    enabled: ${ML_ENABLED:false}
+    timeout-seconds: ${ML_TIMEOUT_SECONDS:60}  # бесплатный хостинг просыпается до минуты
+  cors-origins: ${CORS_ORIGINS:http://localhost:5173}

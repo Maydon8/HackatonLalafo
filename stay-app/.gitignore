@@ -1,0 +1,12 @@
+target/
+node_modules/
+dist/
+.idea/
+.vscode/
+.env
+venv/
+.venv/
+__pycache__/
+.pytest_cache/
+*.log
+*:Zone.Identifier

@@ -1,0 +1,38 @@
+# Render Blueprint: Dashboard -> New + -> Blueprint -> выбрать репозиторий (render.yaml должен лежать в корне репозитория).
+databases:
+  - name: stay-db
+    plan: free
+    databaseName: stay
+    user: stay
+
+services:
+  - type: web
+    name: stay-backend
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    plan: free
+    healthCheckPath: /api/catalog
+    envVars:
+      - { key: DB_HOST, fromDatabase: { name: stay-db, property: host } }
+      - { key: DB_PORT, fromDatabase: { name: stay-db, property: port } }
+      - { key: DB_NAME, fromDatabase: { name: stay-db, property: database } }
+      - { key: DB_USER, fromDatabase: { name: stay-db, property: user } }
+      - { key: DB_PASSWORD, fromDatabase: { name: stay-db, property: password } }
+      - { key: JAVA_TOOL_OPTIONS, value: "-Xmx300m -XX:+UseSerialGC" }
+      # Токен хозяина: Render сгенерирует его сам. Посмотреть: сервис -> Environment -> OWNER_API_TOKEN
+      - { key: OWNER_API_TOKEN, generateValue: true }
+      # Адрес сайта на GitHub Pages: только origin, без пути и без завершающего "/",
+      # например https://ваш-логин.github.io
+      - { key: CORS_ORIGINS, sync: false }
+      - { key: ML_ENABLED, value: "true" }
+      # Если Render добавит суффикс к имени stay-ml, впишите реальный адрес сервиса
+      - { key: ML_URL, value: "https://stay-ml.onrender.com" }
+
+  - type: web
+    name: stay-ml
+    runtime: docker
+    dockerfilePath: ./ml/Dockerfile
+    dockerContext: ./ml
+    plan: free
+    healthCheckPath: /health

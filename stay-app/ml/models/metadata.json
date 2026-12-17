@@ -1,0 +1,110 @@
+{
+  "model_name": "Gradient Boosting",
+  "model_version": "2.0",
+  "trained_at": "2026-12-17",
+  "sklearn_version": "1.6.1",
+  "rows": 3000,
+  "features": [
+    "city",
+    "district",
+    "property_type",
+    "condition",
+    "season",
+    "rooms",
+    "capacity",
+    "has_wifi",
+    "has_parking",
+    "has_ac",
+    "month",
+    "day_of_week",
+    "occupancy",
+    "nearby_median_price"
+  ],
+  "categories": {
+    "city": {
+      "Bishkek": [
+        "Center",
+        "South",
+        "West",
+        "East"
+      ],
+      "Osh": [
+        "Center",
+        "North",
+        "South"
+      ],
+      "Karakol": [
+        "Center",
+        "Ak-Suu",
+        "Mountain"
+      ],
+      "Cholpon-Ata": [
+        "Center",
+        "Beach",
+        "North"
+      ],
+      "Manas": [
+        "Center",
+        "Spartak",
+        "North"
+      ]
+    },
+    "property_type": [
+      "Apartment",
+      "House"
+    ],
+    "condition": [
+      "Basic",
+      "Good",
+      "Excellent"
+    ],
+    "season": [
+      "Spring",
+      "Summer",
+      "Autumn",
+      "Winter"
+    ]
+  },
+  "ranges": {
+    "rooms": [
+      1,
+      5
+    ],
+    "capacity": [
+      1,
+      13
+    ]
+  },
+  "city_median_price": {
+    "Bishkek": 3911,
+    "Osh": 2767,
+    "Karakol": 3483,
+    "Cholpon-Ata": 4878,
+    "Manas": 2585
+  },
+  "metrics": {
+    "cv": {
+      "Linear Regression (log target)": {
+        "cv_mae": 600.35,
+        "cv_rmse": 867.39,
+        "cv_r2": 0.8427
+      },
+      "Random Forest": {
+        "cv_mae": 597.76,
+        "cv_rmse": 872.33,
+        "cv_r2": 0.8402
+      },
+      "Gradient Boosting": {
+        "cv_mae": 493.79,
+        "cv_rmse": 711.58,
+        "cv_r2": 0.8937
+      }
+    },
+    "holdout_test": {
+      "mae": 509.92,
+      "rmse": 728.84,
+      "r2": 0.8943
+    }
+  },
+  "disclaimer": "Синтетические данные: точность на реальном рынке не подтверждена."
+}

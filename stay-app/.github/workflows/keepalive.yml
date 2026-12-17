@@ -1,0 +1,15 @@
+name: Keep Render awake
+# Бесплатные сервисы Render засыпают через ~15 минут. Пинг раз в 10 минут держит их тёплыми.
+# Variables: BACKEND_URL, ML_URL (например https://stay-backend.onrender.com)
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for u in "${{ vars.BACKEND_URL }}/api/catalog" "${{ vars.ML_URL }}/health"; do
+            curl -fsS --max-time 90 "$u" > /dev/null && echo "ok $u" || echo "ping failed: $u"
+          done
