@@ -1,0 +1,53 @@
+databases:
+  - name: stay-db
+    plan: free
+    databaseName: stay
+    user: stay
+
+services:
+  - type: web
+    name: stay-backend
+    runtime: docker
+    dockerfilePath: ./stay-app/backend/Dockerfile
+    dockerContext: ./stay-app/backend
+    plan: free
+    healthCheckPath: /api/catalog
+    envVars:
+      - key: DB_HOST
+        fromDatabase: { name: stay-db, property: host }
+      - key: DB_PORT
+        fromDatabase: { name: stay-db, property: port }
+      - key: DB_NAME
+        fromDatabase: { name: stay-db, property: database }
+      - key: DB_USER
+        fromDatabase: { name: stay-db, property: user }
+      - key: DB_PASSWORD
+        fromDatabase: { name: stay-db, property: password }
+      - key: JAVA_TOOL_OPTIONS
+        value: -Xmx300m -XX:+UseSerialGC
+      - key: OWNER_API_TOKEN
+        generateValue: true
+      - key: CORS_ORIGINS
+        sync: false
+      - key: ML_ENABLED
+        value: "true"
+      - key: ML_URL
+        value: https://stay-ml.onrender.com
+
+  - type: web
+    name: stay-ml
+    runtime: docker
+    dockerfilePath: ./stay-app/ml/Dockerfile
+    dockerContext: ./stay-app/ml
+    plan: free
+    healthCheckPath: /health
+
+  - type: web
+    name: stay-web
+    runtime: static
+    rootDir: stay-app/web
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    envVars:
+      - key: VITE_API_URL
+        value: https://stay-backend.onrender.com/api
