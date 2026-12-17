@@ -1,4 +1,4 @@
-# Render Blueprint: Dashboard -> New + -> Blueprint -> выбрать репозиторий (render.yaml должен лежать в корне репозитория).
+# Render Blueprint: Dashboard -> New + -> Blueprint -> выбрать репозиторий.
 databases:
   - name: stay-db
     plan: free
@@ -9,8 +9,8 @@ services:
   - type: web
     name: stay-backend
     runtime: docker
-    dockerfilePath: ./backend/Dockerfile
-    dockerContext: ./backend
+    dockerfilePath: ./stay-app/backend/Dockerfile
+    dockerContext: ./stay-app/backend
     plan: free
     healthCheckPath: /api/catalog
     envVars:
@@ -32,7 +32,7 @@ services:
   - type: web
     name: stay-ml
     runtime: docker
-    dockerfilePath: ./ml/Dockerfile
-    dockerContext: ./ml
+    dockerfilePath: ./stay-app/ml/Dockerfile
+    dockerContext: ./stay-app/ml
     plan: free
     healthCheckPath: /health
